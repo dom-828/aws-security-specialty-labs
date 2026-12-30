@@ -6,20 +6,20 @@ This is just one example of what you can do. I use it to guide my own study stra
 
 ## What's included
 
-- **[Build order spreadsheet](build-order.xlsx):** 27 steps (0 to 26) in the order to build them. Each step covers what you're learning, what to build, why it matters for security, an exam cue and the expected cost. There are also tabs for security tools, study sessions and teardown.
-- **[Architecture diagram](diagrams/target-architecture.png):** a study guide that shows how the components work together.
+- **[Build order spreadsheet](aws-build-order.xlsx):** 27 steps (0 to 26) in the order to build them. Each step covers what you're learning, what to build, why it matters for security, an exam cue and the expected cost. There are also tabs for security tools, study sessions and teardown.
+- **[Architecture diagram](target-architecture.png):** a study guide that shows how the components work together.
 
 ## How the components fit together
 
 Use this diagram as a study guide. It shows what the architecture looks like once steps 0 to 23 and the security tools are in place. Black circles match the step numbers in the spreadsheet, and red "T" badges match the security tools tab.
 
-![Study guide diagram of the completed AWS security architecture](diagrams/target-architecture.png)
+![Study guide diagram of the completed AWS security architecture](target-architecture.png)
 
-The [SVG version](diagrams/target-architecture.svg) is easier to zoom in on.
+The [SVG version](target-architecture.svg) is easier to zoom in on.
 
 ## How to use it
 
-1. Download `build-order.xlsx` and read the "How to use" tab.
+1. Download `aws-build-order.xlsx` and read the "How to use" tab.
 2. Work through the steps in order. Each one lists the steps it depends on.
 3. Before you build, read the step's purpose and exam cue. Afterwards, check yourself against "You've got it when".
 4. Fill in the yellow cells (Status, Date done and Notes) to track your progress.
