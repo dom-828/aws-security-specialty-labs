@@ -1,0 +1,497 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 2280" role="img" aria-label="Finished architecture of the Juice Shop lab: an AWS Organization with a management account, a dev workload account holding the Juice Shop VPC behind CloudFront, WAF, a Network Firewall and a load balancer, and a Security OU with a delegated-admin security tooling account and a log archive account. Every service is labelled with what it does and lines show how they connect." xmlns:c2pa="http://c2pa.org/manifest"><style>
+svg{font-family:Archivo,Arial,Helvetica,sans-serif;color:#111}
+text{fill:#111}.accf{fill:#e4002b!important}.mute{fill:#5f5f5f!important}
+.tp{fill:#fde8ec}.tv{fill:#f1f1f1}.ti{fill:#e2e2e2}.tf{fill:#fff4d6}
+.bx{fill:#fff;stroke:#111}.az{fill:none;stroke:#5f5f5f;stroke-dasharray:1 4;stroke-linecap:round}
+.sg{fill:none;stroke:#e4002b;stroke-width:2.5}
+</style><rect width="1900" height="2280" fill="#fff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e4002b"/></marker><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs>
+<text x="24" y="24" font-size="13" font-weight="800">Key</text>
+<circle cx="36" cy="46" r="12" fill="#111"/><text x="36" y="50.2" text-anchor="middle" font-size="12" font-weight="800" style="fill:#fff">4</text>
+<text x="54" y="50" font-size="12">build step (Build order tab)</text>
+<rect x="236.0" y="36" width="28" height="20" rx="3" style="fill:#e4002b"/><text x="250" y="50.2" text-anchor="middle" font-size="11" font-weight="800" style="fill:#fff">T4</text>
+<text x="272" y="50" font-size="12">security tool (overlay tab)</text>
+<rect x="460" y="37" width="30" height="18" rx="3" class="sg"/>
+<text x="498" y="50" font-size="12">security group</text>
+<line x1="24" y1="72" x2="56" y2="72" stroke="#e4002b" stroke-width="3"/>
+<text x="62" y="76" font-size="12">user request</text>
+<line x1="160" y1="72" x2="192" y2="72" stroke="#111" stroke-width="2.5"/>
+<text x="198" y="76" font-size="12">install from S3</text>
+<line x1="310" y1="72" x2="342" y2="72" stroke="#111" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="348" y="76" font-size="12">admin / AWS API</text>
+<line x1="470" y1="72" x2="502" y2="72" stroke="#111" stroke-width="2" stroke-dasharray="10 3 2 3"/>
+<text x="508" y="76" font-size="12">outbound via NAT</text>
+<line x1="630" y1="72" x2="662" y2="72" stroke="#111" stroke-width="1.6" stroke-dasharray="2 3"/>
+<text x="668" y="76" font-size="12">logs, findings, policy</text>
+<text x="1860" y="26" font-size="20" font-weight="800" text-anchor="end">Study guide: how the pieces fit together</text>
+<text x="1860" y="45" font-size="12.5" class="mute" text-anchor="end">reference architecture for build steps 0 to 23 and the security tools overlay</text>
+<rect x="830" y="14" width="260" height="56" rx="6" class="bx" stroke-width="2"/>
+<text x="960" y="37" font-size="15" font-weight="700" text-anchor="middle">User, on the internet</text>
+<text x="960" y="57" font-size="12.5" class="mute" text-anchor="middle">web browser</text>
+<rect x="20" y="100" width="1860" height="2160" rx="9" fill="none" stroke="#111" stroke-width="3"/>
+<text x="40" y="124" font-size="16" font-weight="800">AWS Organization</text>
+<text x="194" y="124" font-size="12.5" class="mute">groups every account under one owner; SCPs set the limits for each OU</text>
+<rect x="40" y="136" width="1820" height="1606" rx="7" fill="none" stroke="#111" stroke-width="1.6" stroke-dasharray="7 3"/>
+<text x="56" y="158" font-size="14" font-weight="800">Workloads OU</text>
+<text x="160" y="158" font-size="12.5" class="mute">accounts that run apps: Dev (shown) and Prod (same pattern)</text>
+<rect x="60" y="170" width="1780" height="1556" rx="7" fill="none" stroke="#111" stroke-width="2.5"/>
+<text x="76" y="194" font-size="15" font-weight="800">Dev account</text>
+<text x="176" y="194" font-size="12.5" class="mute">runs Juice Shop; every control below is switched on here</text>
+<rect x="80" y="210" width="278" height="50" rx="5" class="bx" stroke-width="1.3"/>
+<rect x="88.0" y="216" width="28" height="20" rx="3" style="fill:#e4002b"/><text x="102" y="230.2" text-anchor="middle" font-size="11" font-weight="800" style="fill:#fff">T1</text>
+<text x="124" y="231" font-size="12.5" font-weight="700">CloudTrail</text>
+<text x="92" y="251" font-size="12">logs every API call to the org trail</text>
+<rect x="368" y="210" width="278" height="50" rx="5" class="bx" stroke-width="1.3"/>
+<rect x="376.0" y="216" width="28" height="20" rx="3" style="fill:#e4002b"/><text x="390" y="230.2" text-anchor="middle" font-size="11" font-weight="800" style="fill:#fff">T3</text>
+<text x="412" y="231" font-size="12.5" font-weight="700">AWS Config</text>
+<text x="380" y="251" font-size="12">records changes, checks rules</text>
+<rect x="656" y="210" width="278" height="50" rx="5" class="bx" stroke-width="1.3"/>
+<rect x="664.0" y="216" width="28" height="20" rx="3" style="fill:#e4002b"/><text x="678" y="230.2" text-anchor="middle" font-size="11" font-weight="800" style="fill:#fff">T4</text>
+<text x="700" y="231" font-size="12.5" font-weight="700">GuardDuty</text>
+<text x="668" y="251" font-size="12">detects threats in the logs</text>
+<rect x="1006" y="210" width="262" height="50" rx="5" class="bx" stroke-width="1.3"/>
+<rect x="1014.0" y="216" width="28" height="20" rx="3" style="fill:#e4002b"/><text x="1028" y="230.2" text-anchor="middle" font-size="11" font-weight="800" style="fill:#fff">T5</text>
+<text x="1050" y="231" font-size="12.5" font-weight="700">Security Hub</text>
+<text x="1018" y="251" font-size="12">scores posture (FSBP, CIS)</text>
+<rect x="1278" y="210" width="262" height="50" rx="5" class="bx" stroke-width="1.3"/>
+<rect x="1286.0" y="216" width="28" height="20" rx="3" style="fill:#e4002b"/><text x="1300" y="230.2" text-anchor="middle" font-size="11" font-weight="800" style="fill:#fff">T8</text>
+<text x="1322" y="231" font-size="12.5" font-weight="700">Inspector</text>
+<text x="1290" y="251" font-size="12">scans servers for CVEs</text>
+<rect x="1550" y="210" width="262" height="50" rx="5" class="bx" stroke-width="1.3"/>
+<rect x="1558.0" y="216" width="28" height="20" rx="3" style="fill:#e4002b"/><text x="1572" y="230.2" text-anchor="middle" font-size="11" font-weight="800" style="fill:#fff">T9</text>
+<text x="1594" y="231" font-size="12.5" font-weight="700">Patch Manager</text>
+<text x="1562" y="251" font-size="12">patches servers, no SSH</text>
+<rect x="80" y="268" width="278" height="50" rx="5" class="bx" stroke-width="1.3"/>
+<rect x="84.5" y="274" width="35" height="20" rx="3" style="fill:#e4002b"/><text x="102" y="288.2" text-anchor="middle" font-size="11" font-weight="800" style="fill:#fff">T10</text>
+<text x="124" y="289" font-size="12.5" font-weight="700">Encryption by default</text>
+<text x="92" y="309" font-size="12">EBS, S3 and KMS key rotation</text>
+<rect x="368" y="268" width="278" height="50" rx="5" class="bx" stroke-width="1.3"/>
+<rect x="372.5" y="274" width="35" height="20" rx="3" style="fill:#e4002b"/><text x="390" y="288.2" text-anchor="middle" font-size="11" font-weight="800" style="fill:#fff">T11</text>
+<text x="412" y="289" font-size="12.5" font-weight="700">Macie</text>
+<text x="380" y="309" font-size="12">finds sensitive data in S3</text>
+<rect x="656" y="268" width="278" height="50" rx="5" class="bx" stroke-width="1.3"/>
+<rect x="660.5" y="274" width="35" height="20" rx="3" style="fill:#e4002b"/><text x="678" y="288.2" text-anchor="middle" font-size="11" font-weight="800" style="fill:#fff">T12</text>
+<text x="700" y="289" font-size="12.5" font-weight="700">AWS Backup</text>
+<text x="668" y="309" font-size="12">locked backups of RDS, EBS</text>
+<rect x="1006" y="268" width="262" height="50" rx="5" class="bx" stroke-width="1.3"/>
+<rect x="1010.5" y="274" width="35" height="20" rx="3" style="fill:#e4002b"/><text x="1028" y="288.2" text-anchor="middle" font-size="11" font-weight="800" style="fill:#fff">T13</text>
+<text x="1050" y="289" font-size="12.5" font-weight="700">CloudWatch alarms</text>
+<text x="1018" y="309" font-size="12">alert on risky changes</text>
+<rect x="1278" y="268" width="262" height="50" rx="5" class="bx" stroke-width="1.3"/>
+<rect x="1282.5" y="274" width="35" height="20" rx="3" style="fill:#e4002b"/><text x="1300" y="288.2" text-anchor="middle" font-size="11" font-weight="800" style="fill:#fff">T14</text>
+<text x="1322" y="289" font-size="12.5" font-weight="700">EventBridge rules</text>
+<text x="1290" y="309" font-size="12">route findings to response</text>
+<rect x="1550" y="268" width="262" height="50" rx="5" class="bx" stroke-width="1.3"/>
+<rect x="1558.0" y="274" width="28" height="20" rx="3" style="fill:#e4002b"/><text x="1572" y="288.2" text-anchor="middle" font-size="11" font-weight="800" style="fill:#fff">T6</text>
+<text x="1594" y="289" font-size="12.5" font-weight="700">Access Analyzer</text>
+<text x="1562" y="309" font-size="12">flags access shared outside</text>
+<text x="100" y="380" font-size="14" font-weight="700">Global edge</text>
+<text x="100" y="398" font-size="12" class="mute">served from AWS locations</text>
+<text x="100" y="414" font-size="12" class="mute">worldwide, not from a VPC</text>
+<rect x="670" y="346" width="580" height="136" rx="6" class="bx" stroke-width="1.8"/>
+<circle cx="692" cy="368" r="12" fill="#111"/><text x="692" y="372.2" text-anchor="middle" font-size="10.5" font-weight="800" style="fill:#fff">19</text>
+<text x="714" y="373" font-size="14" font-weight="700">Amazon CloudFront</text>
+<text x="686" y="394" font-size="12">content delivery network: the public front door, caching at the edge</text>
+<text x="686" y="411" font-size="12" class="mute">origin = the ALB; adds a secret header that the ALB requires</text>
+<rect x="680" y="422" width="290" height="50" rx="4" class="bx" stroke-width="1.3"/>
+<circle cx="698" cy="438" r="12" fill="#111"/><text x="698" y="442.2" text-anchor="middle" font-size="10.5" font-weight="800" style="fill:#fff">18</text>
+<text x="716" y="443" font-size="12.5" font-weight="700">AWS WAF web ACL</text>
+<text x="690" y="462" font-size="12">blocks SQLi, XSS, bad bots, floods</text>
+<rect x="980" y="422" width="260" height="50" rx="4" class="bx" stroke-width="1.3"/>
+<rect x="982.5" y="428" width="35" height="20" rx="3" style="fill:#e4002b"/><text x="1000" y="442.2" text-anchor="middle" font-size="11" font-weight="800" style="fill:#fff">T16</text>
+<text x="1022" y="443" font-size="12.5" font-weight="700">AWS Shield</text>
+<text x="990" y="462" font-size="12">DDoS protection (Std + Advanced)</text>
+<rect x="80" y="500" width="1740" height="1210" rx="6" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="2 3"/>
+<text x="96" y="522" font-size="14" font-weight="700">Region us-east-2 (Ohio)</text>
+<rect x="100" y="546" width="1232" height="1146" rx="6" fill="none" stroke="#111" stroke-width="2.5"/>
+<circle cx="122" cy="572" r="12" fill="#111"/><text x="122" y="576.2" text-anchor="middle" font-size="12" font-weight="800" style="fill:#fff">3</text>
+<text x="144" y="577" font-size="15" font-weight="800">Amazon VPC dev-juiceshop-vpc · 10.0.0.0/16</text>
+<text x="144" y="595" font-size="12.5" class="mute">your own private network in the Region, across two AZs</text>
+<rect x="878" y="526" width="164" height="40" rx="5" class="bx" stroke-width="2"/>
+<circle cx="894" cy="546" r="12" fill="#111"/><text x="894" y="550.2" text-anchor="middle" font-size="12" font-weight="800" style="fill:#fff">6</text>
+<text x="968" y="543" font-size="13" font-weight="700" text-anchor="middle">Internet gateway</text>
+<text x="968" y="559" font-size="11.5" class="mute" text-anchor="middle">VPC door to the internet</text>
+<rect x="1080" y="574" width="240" height="48" rx="5" class="bx" stroke-width="1.3"/>
+<circle cx="1094" cy="590" r="12" fill="#111"/><text x="1094" y="594.2" text-anchor="middle" font-size="10.5" font-weight="800" style="fill:#fff">20</text>
+<text x="1110" y="594" font-size="12.5" font-weight="700">IGW edge route table</text>
+<text x="1090" y="613" font-size="11.5">sends inbound to the firewall first</text>
+<rect x="250" y="604" width="410" height="1074" rx="6" class="az" stroke-width="2"/>
+<text x="455" y="620" font-size="12.5" font-weight="700" class="mute" text-anchor="middle">AZ us-east-2a</text>
+<rect x="680" y="604" width="410" height="1074" rx="6" class="az" stroke-width="2"/>
+<text x="885" y="620" font-size="12.5" font-weight="700" class="mute" text-anchor="middle">AZ us-east-2b</text>
+<rect x="112" y="632" width="1210" height="120" rx="4" class="tf" stroke-width="0"/>
+<text x="124" y="656" font-size="15" font-weight="800">Firewall</text>
+<text x="124" y="674" font-size="12.5" class="mute">inspection tier</text>
+<rect x="112" y="764" width="1210" height="200" rx="4" class="tp" stroke-width="0"/>
+<text x="124" y="788" font-size="15" font-weight="800">Public</text>
+<text x="124" y="806" font-size="12.5" class="mute">faces the internet</text>
+<rect x="112" y="976" width="1210" height="240" rx="4" class="tv" stroke-width="0"/>
+<text x="124" y="1000" font-size="15" font-weight="800">Private</text>
+<text x="124" y="1018" font-size="12.5" class="mute">app tier</text>
+<rect x="112" y="1228" width="1210" height="180" rx="4" class="ti" stroke-width="0"/>
+<text x="124" y="1252" font-size="15" font-weight="800">Isolated</text>
+<text x="124" y="1270" font-size="12.5" class="mute">data tier, no internet</text>
+<rect x="118" y="896" width="126" height="58" rx="4" class="bx" stroke-width="1.3"/>
+<circle cx="132" cy="911" r="12" fill="#111"/><text x="132" y="915.2" text-anchor="middle" font-size="12" font-weight="800" style="fill:#fff">9</text>
+<text x="148" y="915" font-size="11.5" font-weight="700">Network ACL</text>
+<text x="126" y="932" font-size="11.5">stateless filter at</text>
+<text x="126" y="947" font-size="11.5">the subnet edge</text>
+<rect x="118" y="1140" width="126" height="58" rx="4" class="bx" stroke-width="1.3"/>
+<circle cx="132" cy="1155" r="12" fill="#111"/><text x="132" y="1159.2" text-anchor="middle" font-size="12" font-weight="800" style="fill:#fff">9</text>
+<text x="148" y="1159" font-size="11.5" font-weight="700">Network ACL</text>
+<text x="126" y="1176" font-size="11.5">stateless filter at</text>
+<text x="126" y="1191" font-size="11.5">the subnet edge</text>
+<rect x="118" y="1336" width="126" height="58" rx="4" class="bx" stroke-width="1.3"/>
+<circle cx="132" cy="1351" r="12" fill="#111"/><text x="132" y="1355.2" text-anchor="middle" font-size="12" font-weight="800" style="fill:#fff">9</text>
+<text x="148" y="1355" font-size="11.5" font-weight="700">Network ACL</text>
+<text x="126" y="1372" font-size="11.5">stateless filter at</text>
+<text x="126" y="1387" font-size="11.5">the subnet edge</text>
+<text x="124" y="834" font-size="11.5" class="mute">subnet: a slice of</text>
+<text x="124" y="849" font-size="11.5" class="mute">the VPC in one AZ</text>
+<rect x="262" y="642" width="386" height="100" rx="5" class="bx" stroke-width="1.5"/>
+<circle cx="278" cy="660" r="12" fill="#111"/><text x="278" y="664.2" text-anchor="middle" font-size="12" font-weight="800" style="fill:#fff">4</text>
+<text x="296" y="665" font-size="13" font-weight="700">dev-firewall-a</text>
+<text x="636" y="665" font-size="12.5" class="mute" text-anchor="end">10.0.31.0/28</text>
+<rect x="692" y="642" width="386" height="100" rx="5" class="bx" stroke-width="1.5"/>
+<circle cx="708" cy="660" r="12" fill="#111"/><text x="708" y="664.2" text-anchor="middle" font-size="12" font-weight="800" style="fill:#fff">4</text>
+<text x="726" y="665" font-size="13" font-weight="700">dev-firewall-b</text>
+<text x="1066" y="665" font-size="12.5" class="mute" text-anchor="end">10.0.32.0/28</text>
+<rect x="262" y="774" width="386" height="180" rx="5" class="bx" stroke-width="1.5"/>
+<circle cx="278" cy="792" r="12" fill="#111"/><text x="278" y="796.2" text-anchor="middle" font-size="12" font-weight="800" style="fill:#fff">4</text>
+<text x="296" y="797" font-size="13" font-weight="700">dev-public-a</text>
+<text x="636" y="797" font-size="12.5" class="mute" text-anchor="end">10.0.1.0/24</text>
+<rect x="692" y="774" width="386" height="180" rx="5" class="bx" stroke-width="1.5"/>
+<circle cx="708" cy="792" r="12" fill="#111"/><text x="708" y="796.2" text-anchor="middle" font-size="12" font-weight="800" style="fill:#fff">4</text>
+<text x="726" y="797" font-size="13" font-weight="700">dev-public-b</text>
+<text x="1066" y="797" font-size="12.5" class="mute" text-anchor="end">10.0.2.0/24</text>
+<rect x="262" y="986" width="386" height="220" rx="5" class="bx" stroke-width="1.5"/>
+<circle cx="278" cy="1004" r="12" fill="#111"/><text x="278" y="1008.2" text-anchor="middle" font-size="12" font-weight="800" style="fill:#fff">4</text>
+<text x="296" y="1009" font-size="13" font-weight="700">dev-private-a</text>
+<text x="636" y="1009" font-size="12.5" class="mute" text-anchor="end">10.0.3.0/24</text>
+<rect x="692" y="986" width="386" height="220" rx="5" class="bx" stroke-width="1.5"/>
+<circle cx="708" cy="1004" r="12" fill="#111"/><text x="708" y="1008.2" text-anchor="middle" font-size="12" font-weight="800" style="fill:#fff">4</text>
+<text x="726" y="1009" font-size="13" font-weight="700">dev-private-b</text>
+<text x="1066" y="1009" font-size="12.5" class="mute" text-anchor="end">10.0.4.0/24</text>
+<rect x="262" y="1238" width="386" height="160" rx="5" class="bx" stroke-width="1.5"/>
+<circle cx="278" cy="1256" r="12" fill="#111"/><text x="278" y="1260.2" text-anchor="middle" font-size="12" font-weight="800" style="fill:#fff">4</text>
+<text x="296" y="1261" font-size="13" font-weight="700">dev-isolated-a</text>
+<text x="636" y="1261" font-size="12.5" class="mute" text-anchor="end">10.0.21.0/24</text>
+<rect x="692" y="1238" width="386" height="160" rx="5" class="bx" stroke-width="1.5"/>
+<circle cx="708" cy="1256" r="12" fill="#111"/><text x="708" y="1260.2" text-anchor="middle" font-size="12" font-weight="800" style="fill:#fff">4</text>
+<text x="726" y="1261" font-size="13" font-weight="700">dev-isolated-b</text>
+<text x="1066" y="1261" font-size="12.5" class="mute" text-anchor="end">10.0.22.0/24</text>
+<rect x="400" y="672" width="200" height="60" rx="5" class="bx" stroke-width="1.8"/>
+<circle cx="414" cy="686" r="12" fill="#111"/><text x="414" y="690.2" text-anchor="middle" font-size="10.5" font-weight="800" style="fill:#fff">20</text>
+<text x="430" y="690" font-size="12.5" font-weight="700">Network Firewall</text>
+<text x="410" y="708" font-size="11.5">endpoint: inspects traffic,</text>
+<text x="410" y="723" font-size="11.5">allow-lists outbound domains</text>
+<rect x="850" y="672" width="200" height="60" rx="5" class="bx" stroke-width="1.8"/>
+<circle cx="864" cy="686" r="12" fill="#111"/><text x="864" y="690.2" text-anchor="middle" font-size="10.5" font-weight="800" style="fill:#fff">20</text>
+<text x="880" y="690" font-size="12.5" font-weight="700">Network Firewall</text>
+<text x="860" y="708" font-size="11.5">endpoint: inspects traffic,</text>
+<text x="860" y="723" font-size="11.5">allow-lists outbound domains</text>
+<text x="276" y="690" font-size="11.5" class="mute">holds only the</text>
+<text x="276" y="705" font-size="11.5" class="mute">firewall endpoint</text>
+<text x="706" y="690" font-size="11.5" class="mute">one endpoint</text>
+<text x="706" y="705" font-size="11.5" class="mute">per AZ</text>
+<rect x="276" y="812" width="160" height="74" rx="5" class="bx" stroke-width="1.8"/>
+<circle cx="290" cy="826" r="12" fill="#111"/><text x="290" y="830.2" text-anchor="middle" font-size="12" font-weight="800" style="fill:#fff">7</text>
+<text x="306" y="830" font-size="12.5" font-weight="700">NAT gateway</text>
+<text x="286" y="848" font-size="11.5">lets private servers</text>
+<text x="286" y="862" font-size="11.5">reach out; nothing</text>
+<text x="286" y="876" font-size="11.5">can reach in</text>
+<rect x="452" y="806" width="622" height="80" rx="7" class="sg"/>
+<rect x="460" y="814" width="606" height="64" rx="5" class="bx" stroke-width="1.8"/>
+<circle cx="476" cy="830" r="12" fill="#111"/><text x="476" y="834.2" text-anchor="middle" font-size="10.5" font-weight="800" style="fill:#fff">17</text>
+<text x="494" y="834" font-size="13" font-weight="700">Application Load Balancer + ACM certificate</text>
+<text x="474" y="852" font-size="11.5">spreads HTTPS requests across healthy app servers;</text>
+<text x="474" y="867" font-size="11.5">ACM issues and renews the TLS certificate</text>
+<rect x="830" y="884" width="244" height="20" rx="3" style="fill:#e4002b"/>
+<text x="952.0" y="898" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#fff">8 · dev-alb-sg: 443 from CloudFront</text>
+<text x="706" y="926" font-size="12" font-weight="700">Target group dev-juiceshop-tg</text>
+<text x="706" y="942" font-size="11.5" class="mute">health-checks the app on 3000</text>
+<text x="276" y="920" font-size="11.5" class="mute">Security group: stateful</text>
+<text x="276" y="935" font-size="11.5" class="mute">firewall on each resource</text>
+<rect x="276" y="1018" width="200" height="150" rx="7" class="sg"/>
+<rect x="284" y="1026" width="184" height="134" rx="5" class="bx" stroke-width="1.8"/>
+<circle cx="284" cy="1026" r="12" fill="#111"/><text x="284" y="1030.2" text-anchor="middle" font-size="10.5" font-weight="800" style="fill:#fff">12</text>
+<text x="302" y="1044" font-size="12.5" font-weight="700">Amazon EC2 instance</text>
+<text x="294" y="1062" font-size="11.5">virtual server running</text>
+<text x="294" y="1077" font-size="11.5">Juice Shop on port 3000</text>
+<text x="294" y="1092" font-size="11.5" class="mute">AL2023 · IMDSv2 only</text>
+<text x="294" y="1107" font-size="11.5" class="mute">no public IP, no SSH</text>
+<text x="294" y="1122" font-size="11.5" class="mute">launched by the ASG</text>
+<text x="294" y="1137" font-size="11.5" class="mute">from the golden AMI</text>
+<rect x="276" y="1168" width="124" height="20" rx="3" style="fill:#e4002b"/>
+<text x="338.0" y="1182" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#fff">8 · dev-app-sg</text>
+<rect x="490" y="1018" width="150" height="152" rx="7" class="sg"/>
+<circle cx="502" cy="1030" r="12" fill="#111"/><text x="502" y="1034.2" text-anchor="middle" font-size="10.5" font-weight="800" style="fill:#fff">10</text>
+<text x="518" y="1035" font-size="11.5" font-weight="700">Interface endpoints</text>
+<text x="500" y="1051" font-size="11" class="mute">private AWS API access</text>
+<rect x="498" y="1058" width="134" height="22" rx="4" class="bx" stroke-width="1.3"/>
+<text x="565" y="1073" font-size="11.5" text-anchor="middle">ssm</text>
+<rect x="498" y="1084" width="134" height="22" rx="4" class="bx" stroke-width="1.3"/>
+<text x="565" y="1099" font-size="11.5" text-anchor="middle">ssmmessages</text>
+<rect x="498" y="1110" width="134" height="22" rx="4" class="bx" stroke-width="1.3"/>
+<text x="565" y="1125" font-size="11.5" text-anchor="middle">ec2messages</text>
+<rect x="498" y="1136" width="134" height="22" rx="4" class="bx" stroke-width="1.3"/>
+<text x="565" y="1151" font-size="11.5" text-anchor="middle">secretsmanager</text>
+<rect x="490" y="1172" width="150" height="20" rx="3" style="fill:#e4002b"/>
+<text x="565.0" y="1186" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#fff">10 · dev-vpce-sg</text>
+<rect x="706" y="1016" width="358" height="180" rx="7" class="bx" stroke-width="2"/>
+<circle cx="722" cy="1032" r="12" fill="#111"/><text x="722" y="1036.2" text-anchor="middle" font-size="10.5" font-weight="800" style="fill:#fff">13</text>
+<text x="740" y="1037" font-size="12.5" font-weight="700">Auto Scaling group</text>
+<text x="718" y="1056" font-size="11.5">keeps a healthy server</text>
+<text x="718" y="1071" font-size="11.5">running in each private</text>
+<text x="718" y="1086" font-size="11.5">subnet and replaces</text>
+<text x="718" y="1101" font-size="11.5">failed ones</text>
+<text x="718" y="1116" font-size="11.5" class="mute">launch template +</text>
+<text x="718" y="1131" font-size="11.5" class="mute">golden AMI</text>
+<rect x="880" y="1100" width="176" height="78" rx="7" class="sg"/>
+<rect x="888" y="1108" width="160" height="62" rx="5" class="bx" stroke-width="1.8"/>
+<circle cx="888" cy="1108" r="12" fill="#111"/><text x="888" y="1112.2" text-anchor="middle" font-size="10.5" font-weight="800" style="fill:#fff">12</text>
+<text x="968" y="1128" font-size="12.5" font-weight="700" text-anchor="middle">EC2 instance</text>
+<text x="968" y="1146" font-size="11.5" text-anchor="middle">Juice Shop :3000</text>
+<text x="968" y="1161" font-size="11" class="mute" text-anchor="middle">same AMI, other AZ</text>
+<rect x="722" y="1170" width="124" height="20" rx="3" style="fill:#e4002b"/>
+<text x="784.0" y="1184" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#fff">8 · dev-app-sg</text>
+<rect x="276" y="1278" width="364" height="58" rx="5" class="bx" stroke-width="1.5"/>
+<circle cx="292" cy="1294" r="12" fill="#111"/><text x="292" y="1298.2" text-anchor="middle" font-size="10.5" font-weight="800" style="fill:#fff">14</text>
+<text x="310" y="1298" font-size="12.5" font-weight="700">DB subnet group</text>
+<text x="290" y="1318" font-size="11.5">tells RDS which isolated subnets it may use</text>
+<line x1="640" y1="1306" x2="850" y2="1326" stroke="#5f5f5f" stroke-width="1.2" stroke-dasharray="2 3"/>
+<rect x="850" y="1288" width="210" height="76" rx="7" class="sg"/>
+<rect x="858" y="1296" width="194" height="60" rx="5" class="bx" stroke-width="1.8"/>
+<circle cx="872" cy="1312" r="12" fill="#111"/><text x="872" y="1316.2" text-anchor="middle" font-size="10.5" font-weight="800" style="fill:#fff">14</text>
+<text x="888" y="1316" font-size="12.5" font-weight="700">Amazon RDS PostgreSQL</text>
+<text x="868" y="1334" font-size="11.5">managed database,</text>
+<text x="868" y="1349" font-size="11.5">encrypted with a KMS key</text>
+<rect x="936" y="1362" width="124" height="20" rx="3" style="fill:#e4002b"/>
+<text x="998.0" y="1376" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#fff">8 · dev-db-sg</text>
+<rect x="1106" y="642" width="156" height="100" rx="5" class="bx" stroke-width="1.5"/>
+<circle cx="1120" cy="660" r="12" fill="#111"/><text x="1120" y="664.2" text-anchor="middle" font-size="12" font-weight="800" style="fill:#fff">5</text>
+<text x="1138" y="665" font-size="12" font-weight="700">dev-firewall-rt</text>
+<text x="1116" y="686" font-size="11.5">0.0.0.0/0 → IGW</text>
+<rect x="1106" y="774" width="156" height="180" rx="5" class="bx" stroke-width="1.5"/>
+<circle cx="1120" cy="792" r="12" fill="#111"/><text x="1120" y="796.2" text-anchor="middle" font-size="12" font-weight="800" style="fill:#fff">5</text>
+<text x="1138" y="797" font-size="12" font-weight="700">dev-public-rt</text>
+<text x="1116" y="818" font-size="11.5">10.0.0.0/16 → local</text>
+<text x="1116" y="835" font-size="11.5">0.0.0.0/0 → firewall</text>
+<text x="1116" y="852" font-size="11.5" class="mute">route table: decides</text>
+<text x="1116" y="869" font-size="11.5" class="mute">where traffic goes next</text>
+<rect x="1106" y="986" width="156" height="220" rx="5" class="bx" stroke-width="1.5"/>
+<circle cx="1120" cy="1004" r="12" fill="#111"/><text x="1120" y="1008.2" text-anchor="middle" font-size="12" font-weight="800" style="fill:#fff">5</text>
+<text x="1138" y="1009" font-size="12" font-weight="700">dev-private-rt</text>
+<text x="1116" y="1030" font-size="11.5">10.0.0.0/16 → local</text>
+<text x="1116" y="1047" font-size="11.5">0.0.0.0/0 → NAT</text>
+<text x="1116" y="1064" font-size="11.5">S3 list → dev-s3-gw</text>
+<text x="1116" y="1081" font-size="11.5">10.1.0.0/16 → peering</text>
+<rect x="1106" y="1238" width="156" height="160" rx="5" class="bx" stroke-width="1.5"/>
+<circle cx="1120" cy="1256" r="12" fill="#111"/><text x="1120" y="1260.2" text-anchor="middle" font-size="12" font-weight="800" style="fill:#fff">5</text>
+<text x="1138" y="1261" font-size="12" font-weight="700">dev-isolated-rt</text>
+<text x="1116" y="1282" font-size="11.5">10.0.0.0/16 → local</text>
+<text x="1116" y="1299" font-size="11.5">S3 list → dev-s3-gw</text>
+<text x="1116" y="1316" font-size="11.5" class="mute">no internet route</text>
+<rect x="1270" y="1196" width="132" height="54" rx="5" class="bx" stroke-width="2"/>
+<circle cx="1270" cy="1196" r="12" fill="#111"/><text x="1270" y="1200.2" text-anchor="middle" font-size="10.5" font-weight="800" style="fill:#fff">10</text>
+<text x="1336" y="1216" font-size="12.5" font-weight="700" text-anchor="middle">S3 gateway</text>
+<text x="1336" y="1232" font-size="11" text-anchor="middle">endpoint: free,</text>
+<text x="1336" y="1245" font-size="11" text-anchor="middle">private path to S3</text>
+<text x="124" y="1446" font-size="15" font-weight="800">VPC-wide</text>
+<text x="124" y="1464" font-size="12.5" class="mute">features</text>
+<rect x="262" y="1424" width="340" height="92" rx="5" class="bx" stroke-width="1.6"/>
+<circle cx="280" cy="1444" r="12" fill="#111"/><text x="280" y="1448.2" text-anchor="middle" font-size="10.5" font-weight="800" style="fill:#fff">22</text>
+<text x="298" y="1449" font-size="13" font-weight="700">VPC Flow Logs</text>
+<text x="276" y="1470" font-size="11.5">records who talked to whom, and</text>
+<text x="276" y="1486" font-size="11.5">whether it was accepted or rejected</text>
+<text x="276" y="1502" font-size="11.5" class="mute">→ CloudWatch Logs and the log archive</text>
+<rect x="616" y="1424" width="330" height="92" rx="5" class="bx" stroke-width="1.6"/>
+<circle cx="634" cy="1444" r="12" fill="#111"/><text x="634" y="1448.2" text-anchor="middle" font-size="10.5" font-weight="800" style="fill:#fff">16</text>
+<text x="652" y="1449" font-size="13" font-weight="700">Route 53 private hosted zone</text>
+<text x="630" y="1470" font-size="11.5">internal DNS names, only inside</text>
+<text x="630" y="1486" font-size="11.5">the VPC: juiceshop.app.internal</text>
+<text x="630" y="1502" font-size="11.5" class="mute">→ the load balancer</text>
+<rect x="960" y="1424" width="360" height="92" rx="5" class="bx" stroke-width="1.6"/>
+<circle cx="978" cy="1444" r="12" fill="#111"/><text x="978" y="1448.2" text-anchor="middle" font-size="10.5" font-weight="800" style="fill:#fff">21</text>
+<text x="996" y="1449" font-size="13" font-weight="700">Route 53 Resolver DNS Firewall</text>
+<text x="974" y="1470" font-size="11.5">blocks DNS lookups of malicious</text>
+<text x="974" y="1486" font-size="11.5">or banned domains, stopping</text>
+<text x="974" y="1502" font-size="11.5" class="mute">DNS exfiltration and bad callbacks</text>
+<rect x="262" y="1548" width="1058" height="68" rx="5" class="bx" stroke-width="1.6"/>
+<circle cx="280" cy="1568" r="12" fill="#111"/><text x="280" y="1572.2" text-anchor="middle" font-size="10.5" font-weight="800" style="fill:#fff">23</text>
+<text x="298" y="1573" font-size="13" font-weight="700">VPC peering connection</text>
+<text x="276" y="1595" font-size="11.5">a private link between two VPCs; not transitive; traffic flows only on the routes and SG rules you add</text>
+<text x="262" y="1660" font-size="11.5" class="mute">Main route table has no subnets, so a subnet nobody associates gets no route out. Public IP auto-assign is off everywhere.</text>
+<text x="1424" y="566" font-size="14" font-weight="700">Regional AWS services</text>
+<text x="1424" y="584" font-size="12" class="mute">outside the VPC, reached privately</text>
+<rect x="1424" y="604" width="374" height="84" rx="6" class="bx" stroke-width="1.5"/>
+<circle cx="1424" cy="604" r="12" fill="#111"/><text x="1424" y="608.2" text-anchor="middle" font-size="10.5" font-weight="800" style="fill:#fff">14</text>
+<text x="1442" y="626" font-size="13.5" font-weight="700">AWS KMS</text>
+<text x="1440" y="646" font-size="11.5">creates and guards encryption keys</text>
+<text x="1440" y="662" font-size="11.5" class="mute">dev-juiceshop-rds-key: RDS and the secret, rotation on</text>
+<rect x="1424" y="704" width="374" height="84" rx="6" class="bx" stroke-width="1.5"/>
+<circle cx="1424" cy="704" r="12" fill="#111"/><text x="1424" y="708.2" text-anchor="middle" font-size="10.5" font-weight="800" style="fill:#fff">15</text>
+<text x="1442" y="726" font-size="13.5" font-weight="700">AWS Secrets Manager</text>
+<text x="1440" y="746" font-size="11.5">stores and rotates the DB password</text>
+<text x="1440" y="762" font-size="11.5" class="mute">only the app role may read it</text>
+<rect x="1424" y="804" width="374" height="100" rx="6" class="bx" stroke-width="1.5"/>
+<circle cx="1424" cy="804" r="12" fill="#111"/><text x="1424" y="808.2" text-anchor="middle" font-size="10.5" font-weight="800" style="fill:#fff">12</text>
+<rect x="1452.0" y="794" width="28" height="20" rx="3" style="fill:#e4002b"/><text x="1466" y="808.2" text-anchor="middle" font-size="11" font-weight="800" style="fill:#fff">T9</text>
+<text x="1442" y="826" font-size="13.5" font-weight="700">AWS Systems Manager</text>
+<text x="1440" y="846" font-size="11.5">Session Manager: a shell with no SSH or keys</text>
+<text x="1440" y="862" font-size="11.5">Patch Manager + Inventory: patch and list</text>
+<text x="1440" y="878" font-size="11.5" class="mute">agent dials out on 443; nothing dials in</text>
+<rect x="1424" y="920" width="374" height="84" rx="6" class="bx" stroke-width="1.5"/>
+<circle cx="1424" cy="920" r="12" fill="#111"/><text x="1424" y="924.2" text-anchor="middle" font-size="10.5" font-weight="800" style="fill:#fff">16</text>
+<text x="1442" y="942" font-size="13.5" font-weight="700">Route 53 Resolver</text>
+<text x="1440" y="962" font-size="11.5">the VPC&#x27;s built-in DNS at 10.0.0.2</text>
+<text x="1440" y="978" font-size="11.5" class="mute">applies the private zone and DNS Firewall</text>
+<rect x="1424" y="1150" width="374" height="190" rx="6" class="bx" stroke-width="1.5"/>
+<circle cx="1424" cy="1150" r="12" fill="#111"/><text x="1424" y="1154.2" text-anchor="middle" font-size="10.5" font-weight="800" style="fill:#fff">11</text>
+<text x="1442" y="1172" font-size="13.5" font-weight="700">Amazon S3 bucket dev-juiceshop-&lt;suffix&gt;</text>
+<text x="1440" y="1192" font-size="11.5">object storage; holds the installers</text>
+<text x="1440" y="1208" font-size="11.5" class="mute">Installers/ Node.js and Juice Shop</text>
+<text x="1440" y="1224" font-size="11.5">Block Public Access · SSE-S3 · versioning</text>
+<text x="1440" y="1240" font-size="11.5" font-weight="700" class="accf">Deny unless aws:SourceVpce = dev-s3-gw</text>
+<text x="1440" y="1256" font-size="11.5" font-weight="700" class="accf">Deny any request without TLS</text>
+<text x="1440" y="1272" font-size="11.5" class="mute">Macie scans it for sensitive data</text>
+<rect x="1424" y="1360" width="374" height="92" rx="6" class="bx" stroke-width="1.5"/>
+<circle cx="1424" cy="1360" r="12" fill="#111"/><text x="1424" y="1364.2" text-anchor="middle" font-size="10.5" font-weight="800" style="fill:#fff">22</text>
+<rect x="1448.5" y="1350" width="35" height="20" rx="3" style="fill:#e4002b"/><text x="1466" y="1364.2" text-anchor="middle" font-size="11" font-weight="800" style="fill:#fff">T13</text>
+<text x="1442" y="1382" font-size="13.5" font-weight="700">Amazon CloudWatch</text>
+<text x="1440" y="1402" font-size="11.5">stores logs, graphs metrics, sends alarms</text>
+<text x="1440" y="1418" font-size="11.5" class="mute">flow logs · CIS alarms → SNS email</text>
+<rect x="1424" y="1472" width="374" height="100" rx="6" class="bx" stroke-width="1.5"/>
+<rect x="1418.5" y="1462" width="35" height="20" rx="3" style="fill:#e4002b"/><text x="1436" y="1476.2" text-anchor="middle" font-size="11" font-weight="800" style="fill:#fff">T12</text>
+<text x="1442" y="1494" font-size="13.5" font-weight="700">AWS Backup vault</text>
+<text x="1440" y="1514" font-size="11.5">scheduled, locked copies of RDS and EBS</text>
+<text x="1440" y="1530" font-size="11.5" class="mute">vault lock: nobody can delete early</text>
+<rect x="1424" y="1588" width="374" height="92" rx="6" class="bx" stroke-width="1.5"/>
+<circle cx="1424" cy="1588" r="12" fill="#111"/><text x="1424" y="1592.2" text-anchor="middle" font-size="10.5" font-weight="800" style="fill:#fff">23</text>
+<text x="1442" y="1610" font-size="13.5" font-weight="700">Second VPC 10.1.0.0/16</text>
+<text x="1440" y="1630" font-size="11.5">separate network for tools or a test</text>
+<text x="1440" y="1646" font-size="11.5" class="mute">&quot;attacker&quot; instance; peered, not merged</text>
+<path d="M960 70 V342" fill="none" stroke="#e4002b" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="963" y="86" width="70" height="19" rx="3" fill="#fff"/>
+<text x="968" y="100" font-size="12" font-weight="700" class="accf" text-anchor="start">HTTPS 443</text>
+<path d="M960 482 V522" fill="none" stroke="#e4002b" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="963" y="492" width="119" height="19" rx="3" fill="#fff"/>
+<text x="968" y="506" font-size="11.5" font-weight="700" class="accf" text-anchor="start">to the ALB origin</text>
+<path d="M960 566 V668" fill="none" stroke="#e4002b" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="784" y="636" width="171" height="19" rx="3" fill="#fff"/>
+<text x="950" y="650" font-size="11.5" font-weight="700" class="accf" text-anchor="end">edge route: inspect first</text>
+<path d="M960 732 V802" fill="none" stroke="#e4002b" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="848" y="746" width="107" height="19" rx="3" fill="#fff"/>
+<text x="950" y="760" font-size="11.5" font-weight="700" class="accf" text-anchor="end">allowed traffic</text>
+<path d="M960 886 V1104" fill="none" stroke="#e4002b" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="887" y="1078" width="68" height="19" rx="3" fill="#fff"/>
+<text x="950" y="1092" font-size="11.5" font-weight="700" class="accf" text-anchor="end">HTTP 3000</text>
+<path d="M960 1170 V1284" fill="none" stroke="#e4002b" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="848" y="1262" width="107" height="19" rx="3" fill="#fff"/>
+<text x="950" y="1276" font-size="11.5" font-weight="700" class="accf" text-anchor="end">PostgreSQL 5432</text>
+<path d="M276 1090 H256 V849 H272" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="10 3 2 3" marker-end="url(#ak)"/>
+<path d="M420 812 V736" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="10 3 2 3" marker-end="url(#ak)"/>
+<path d="M500 672 V628 H900 V570" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="10 3 2 3" marker-end="url(#ak)"/>
+<rect x="555" y="618" width="184" height="19" rx="3" fill="#fff"/>
+<text x="560" y="632" font-size="11.5" font-weight="700" text-anchor="start">outbound via NAT, inspected</text>
+<path d="M440 1168 V1223 H1266" fill="none" stroke="#111" stroke-width="2.5" marker-end="url(#ak)"/>
+<path d="M1402 1223 H1420" fill="none" stroke="#111" stroke-width="2.5" marker-end="url(#ak)"/>
+<rect x="655" y="1213" width="145" height="19" rx="3" fill="#fff"/>
+<text x="660" y="1227" font-size="11.5" font-weight="700" text-anchor="start">installers over HTTPS</text>
+<path d="M476 1080 H494" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ak)"/>
+<path d="M640 1060 H670 V970 H1408 V854 H1420" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ak)"/>
+<path d="M1408 970 V746 H1420" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ak)"/>
+<rect x="1125" y="960" width="165" height="19" rx="3" fill="#fff"/>
+<text x="1130" y="974" font-size="11.5" font-weight="700" text-anchor="start">agent and app calls, 443</text>
+<path d="M1090 62 H1868 V834 H1802" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ak)"/>
+<rect x="1295" y="52" width="216" height="19" rx="3" fill="#fff"/>
+<text x="1300" y="66" font-size="11.5" font-weight="700" text-anchor="start">Session Manager from the console</text>
+<path d="M432 1516 V1532 H1412 V1406 H1420" fill="none" stroke="#111" stroke-width="1.6" stroke-dasharray="2 3" marker-end="url(#ak)"/>
+<rect x="695" y="1522" width="113" height="19" rx="3" fill="#fff"/>
+<text x="700" y="1536" font-size="11.5" font-weight="700" text-anchor="start">flow log records</text>
+<path d="M1320 1582 H1420" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ak)" marker-start="url(#ak)"/>
+<rect x="40" y="1770" width="560" height="470" rx="7" class="bx" stroke-width="2.5"/>
+<text x="56" y="1796" font-size="15" font-weight="800">Management account</text>
+<text x="56" y="1814" font-size="12.5" class="mute">pays the bill and owns the organization</text>
+<circle cx="70" cy="1848" r="12" fill="#111"/><text x="70" y="1852.2" text-anchor="middle" font-size="12" font-weight="800" style="fill:#fff">1</text>
+<text x="96" y="1853" font-size="13" font-weight="700">AWS Organizations + SCPs</text>
+<text x="96" y="1872" font-size="11.5">groups accounts into OUs; SCPs cap what member accounts can do</text>
+<rect x="58.0" y="1900" width="28" height="20" rx="3" style="fill:#e4002b"/><text x="72" y="1914.2" text-anchor="middle" font-size="11" font-weight="800" style="fill:#fff">T7</text>
+<text x="96" y="1915" font-size="13" font-weight="700">IAM Identity Center</text>
+<text x="96" y="1934" font-size="11.5">single sign-on with MFA into every account (permission sets)</text>
+<circle cx="70" cy="1972" r="12" fill="#111"/><text x="70" y="1976.2" text-anchor="middle" font-size="12" font-weight="800" style="fill:#fff">2</text>
+<text x="96" y="1977" font-size="13" font-weight="700">AWS IAM</text>
+<text x="96" y="1996" font-size="11.5">root locked with MFA and no keys; roles for workloads</text>
+<circle cx="70" cy="2034" r="12" fill="#111"/><text x="70" y="2038.2" text-anchor="middle" font-size="12" font-weight="800" style="fill:#fff">0</text>
+<text x="96" y="2039" font-size="13" font-weight="700">AWS Budgets</text>
+<text x="96" y="2058" font-size="11.5">spend alerts at $0.01 and $10, plus a budget action</text>
+<rect x="54.5" y="2086" width="35" height="20" rx="3" style="fill:#e4002b"/><text x="72" y="2100.2" text-anchor="middle" font-size="11" font-weight="800" style="fill:#fff">T15</text>
+<text x="96" y="2101" font-size="13" font-weight="700">Cost Anomaly Detection</text>
+<text x="96" y="2120" font-size="11.5">flags unusual spend, often the first sign of stolen keys</text>
+<rect x="58.0" y="2148" width="28" height="20" rx="3" style="fill:#e4002b"/><text x="72" y="2162.2" text-anchor="middle" font-size="11" font-weight="800" style="fill:#fff">T1</text>
+<text x="96" y="2163" font-size="13" font-weight="700">CloudTrail organization trail</text>
+<text x="96" y="2182" font-size="11.5">records every API call in every account and Region</text>
+<rect x="620" y="1770" width="1240" height="470" rx="7" fill="none" stroke="#111" stroke-width="1.6" stroke-dasharray="7 3"/>
+<text x="636" y="1794" font-size="14" font-weight="800">Security OU</text>
+<text x="740" y="1794" font-size="12.5" class="mute">accounts only the security team uses</text>
+<rect x="640" y="1808" width="820" height="420" rx="7" class="bx" stroke-width="2.5"/>
+<text x="656" y="1832" font-size="15" font-weight="800">Security tooling account</text>
+<text x="656" y="1850" font-size="12.5" class="mute">delegated administrator: runs each security service for the whole organization</text>
+<rect x="662.0" y="1878" width="28" height="20" rx="3" style="fill:#e4002b"/><text x="676" y="1892.2" text-anchor="middle" font-size="11" font-weight="800" style="fill:#fff">T4</text>
+<text x="700" y="1893" font-size="13" font-weight="700">Amazon GuardDuty</text>
+<text x="668" y="1912" font-size="11.5">threat detection from CloudTrail, flow logs and DNS</text>
+<rect x="1062.0" y="1878" width="28" height="20" rx="3" style="fill:#e4002b"/><text x="1076" y="1892.2" text-anchor="middle" font-size="11" font-weight="800" style="fill:#fff">T5</text>
+<text x="1100" y="1893" font-size="13" font-weight="700">AWS Security Hub</text>
+<text x="1068" y="1912" font-size="11.5">one place for all findings, scored against FSBP and CIS</text>
+<rect x="662.0" y="1942" width="28" height="20" rx="3" style="fill:#e4002b"/><text x="676" y="1956.2" text-anchor="middle" font-size="11" font-weight="800" style="fill:#fff">T8</text>
+<text x="700" y="1957" font-size="13" font-weight="700">Amazon Inspector</text>
+<text x="668" y="1976" font-size="11.5">finds CVEs and exposed ports on EC2, ECR and Lambda</text>
+<rect x="1058.5" y="1942" width="35" height="20" rx="3" style="fill:#e4002b"/><text x="1076" y="1956.2" text-anchor="middle" font-size="11" font-weight="800" style="fill:#fff">T11</text>
+<text x="1100" y="1957" font-size="13" font-weight="700">Amazon Macie</text>
+<text x="1068" y="1976" font-size="11.5">finds PII and secrets stored in S3</text>
+<rect x="662.0" y="2006" width="28" height="20" rx="3" style="fill:#e4002b"/><text x="676" y="2020.2" text-anchor="middle" font-size="11" font-weight="800" style="fill:#fff">T6</text>
+<text x="700" y="2021" font-size="13" font-weight="700">IAM Access Analyzer</text>
+<text x="668" y="2040" font-size="11.5">finds resources shared outside the organization</text>
+<rect x="1062.0" y="2006" width="28" height="20" rx="3" style="fill:#e4002b"/><text x="1076" y="2020.2" text-anchor="middle" font-size="11" font-weight="800" style="fill:#fff">T3</text>
+<text x="1100" y="2021" font-size="13" font-weight="700">AWS Config aggregator</text>
+<text x="1068" y="2040" font-size="11.5">every account&#x27;s config and rule results in one view</text>
+<rect x="658.5" y="2070" width="35" height="20" rx="3" style="fill:#e4002b"/><text x="676" y="2084.2" text-anchor="middle" font-size="11" font-weight="800" style="fill:#fff">T18</text>
+<text x="700" y="2085" font-size="13" font-weight="700">Amazon Detective</text>
+<text x="668" y="2104" font-size="11.5">graphs activity to investigate a finding</text>
+<rect x="1058.5" y="2070" width="35" height="20" rx="3" style="fill:#e4002b"/><text x="1076" y="2084.2" text-anchor="middle" font-size="11" font-weight="800" style="fill:#fff">T14</text>
+<text x="1100" y="2085" font-size="13" font-weight="700">EventBridge + SNS / Lambda</text>
+<text x="1068" y="2104" font-size="11.5">routes findings to email and auto-quarantines</text>
+<rect x="658.5" y="2134" width="35" height="20" rx="3" style="fill:#e4002b"/><text x="676" y="2148.2" text-anchor="middle" font-size="11" font-weight="800" style="fill:#fff">T17</text>
+<text x="700" y="2149" font-size="13" font-weight="700">AWS Firewall Manager</text>
+<text x="668" y="2168" font-size="11.5">pushes WAF, SG and firewall policies to all accounts</text>
+<rect x="1058.5" y="2134" width="35" height="20" rx="3" style="fill:#e4002b"/><text x="1076" y="2148.2" text-anchor="middle" font-size="11" font-weight="800" style="fill:#fff">T19</text>
+<text x="1100" y="2149" font-size="13" font-weight="700">Amazon Security Lake</text>
+<text x="1068" y="2168" font-size="11.5">normalised (OCSF) security data lake for a SIEM</text>
+<text x="660" y="2216" font-size="11.5" class="mute">GuardDuty, Inspector, Macie, Config and Access Analyzer all send their findings to Security Hub.</text>
+<rect x="1480" y="1808" width="360" height="420" rx="7" class="bx" stroke-width="2.5"/>
+<text x="1496" y="1832" font-size="15" font-weight="800">Log archive account</text>
+<text x="1496" y="1850" font-size="12.5" class="mute">keeps logs where nobody can change them</text>
+<rect x="1494.0" y="1878" width="28" height="20" rx="3" style="fill:#e4002b"/><text x="1508" y="1892.2" text-anchor="middle" font-size="11" font-weight="800" style="fill:#fff">T2</text>
+<text x="1532" y="1893" font-size="13" font-weight="700">Log archive S3 bucket</text>
+<text x="1496" y="1916" font-size="11.5">Object Lock + versioning: logs can&#x27;t</text>
+<text x="1496" y="1933" font-size="11.5">be edited or deleted early</text>
+<text x="1496" y="1950" font-size="11.5">Block Public Access, SSE-KMS</text>
+<text x="1496" y="1967" font-size="11.5">Write-only for log services</text>
+<text x="1496" y="1984" font-size="11.5" font-weight="700">Receives:</text>
+<text x="1496" y="2001" font-size="11.5">· CloudTrail (all accounts)</text>
+<text x="1496" y="2018" font-size="11.5">· AWS Config history</text>
+<text x="1496" y="2035" font-size="11.5">· VPC Flow Logs</text>
+<text x="1496" y="2052" font-size="11.5">· WAF logs</text>
+<text x="1496" y="2069" font-size="11.5">· Security Lake data (OCSF)</text>
+<path d="M1650 1726 V1804" fill="none" stroke="#111" stroke-width="1.6" stroke-dasharray="2 3" marker-end="url(#ak)"/>
+<rect x="1399" y="1742" width="248" height="19" rx="3" fill="#fff"/>
+<text x="1642" y="1756" font-size="11.5" font-weight="700" text-anchor="end">CloudTrail, Config, flow and WAF logs</text>
+<path d="M1100 1726 V1804" fill="none" stroke="#111" stroke-width="1.6" stroke-dasharray="2 3" marker-end="url(#ak)"/>
+<rect x="797" y="1742" width="300" height="19" rx="3" fill="#fff"/>
+<text x="1092" y="1756" font-size="11.5" font-weight="700" text-anchor="end">findings and inventory to the delegated admin</text>
+<path d="M320 1770 V1746" fill="none" stroke="#111" stroke-width="1.6" stroke-dasharray="2 3" marker-end="url(#ak)"/>
+<rect x="325" y="1746" width="319" height="19" rx="3" fill="#fff"/>
+<text x="330" y="1760" font-size="11.5" font-weight="700" text-anchor="start">SCPs and Identity Center access to every account</text>
+<path d="M1460 2070 H1476" fill="none" stroke="#111" stroke-width="1.6" stroke-dasharray="2 3" marker-end="url(#ak)"/>
+<path d="M600 1970 H616" fill="none" stroke="#111" stroke-width="1.6" stroke-dasharray="2 3" marker-end="url(#ak)"/>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkZDIzMjA0OC03Nzc0LTQwZjktYmQ2Mi02Yzk3MmRhZTdlYjgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaDENu1z5AKvCxOsIAfKdugcAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDowZjU2NzhjMy0yZTNhLTQ4NjctYmYzNi01NGM5YTczYmM1YzNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNohdiB/Mx8GDr4Z0XlTrbkjQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggfc/88UK8dEFlhszFzRfmLOg5SSXVBp63o4JWkyGOBXGkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaEWg41ij4ivnite4/SUL3m0AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIAz7BQdmOgGx2/Ang/G9ZL8JaiFo97AP29qxAevl2vZ2ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GcL0Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmRkMjMyMDQ4LTc3NzQtNDBmOS1iZDYyLTZjOTcyZGFlN2ViOC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmVmNjNlMGVjLWFjZDctNDUyZS04MmRjLWUwYTNhNTFjYjBiZnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCB9z/zxQrx0QWWGzMXNF+Ys6DlJJdUGnrejglaTIY4FcaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggd9eFsUhM0V1TUqDbsxGpmZsMtbCS7OXpB3NrGOO64FeiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg6HA7p348A0esewCmPF047lk4Ud4c2QAf1QrcuQi+Y3p0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHmbBO4RqGrJPDgkkAvIsnuobI+zrInDYWCQMDV9E/SYM/RvOdOHhDgln3+hxXXtsPBa+opdMh8yz6AQCjfpXJ0=</c2pa:manifest></metadata></svg>
